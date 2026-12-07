@@ -2,7 +2,7 @@
 
 **A playable Hyperion Loader for Borderlands: The Pre-Sequel.**
 
-Created by **Ty-Gone** · Version **1.1.0** · Single-player
+Created by **Ty-Gone** · Version **1.0.0** · Single-player
 
 LoaderVH adds a fully playable Loader character with a Loader body, custom movement, voice, subtitles, skill trees, three action skills, augments and class mods. Jack's story dialogue is also replaced with Loader voice lines during the Doppelganger campaign, its side missions and *Claptastic Voyage*.
 
