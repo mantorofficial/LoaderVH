@@ -1,5 +1,7 @@
 # LoaderVH
 
+Thanks to FrodoTheChef for Testing and Insperation
+
 **A playable Hyperion Loader for Borderlands: The Pre-Sequel.**
 
 Created by **Ty-Gone** · Version **1.0.0** · Single-player
