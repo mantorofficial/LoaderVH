@@ -20,8 +20,6 @@ LoaderVH adds a fully playable Loader character with a Loader body, custom movem
 - Loader-specific save data and equipment handling
 - Safe first-launch asset builder and command-based uninstall
 
-The free-camera/replay system has been separated into its own mod: **Cinematic Replay** (`CinematicReplay.sdkmod`). It can be used with or without LoaderVH.
-
 ## Requirements
 
 - *Borderlands: The Pre-Sequel* on PC
@@ -124,6 +122,8 @@ Removing the old files and verifying the game fixes that problem.
 4. Delete `sdk_mods\LoaderVH.sdkmod`, the unpacked `sdk_mods\LoaderVH` folder if one exists, and `DLC\Loader`.
 
 Loader saves may appear unloadable while LoaderVH is absent. They become loadable again after LoaderVH is reinstalled.
+
+When Updating, Reinstalling or Uninstalling, either delete the save or change character before restarting, Loader being loaded in without the mod and its assets will crash your game.
 
 To force a rebuild without uninstalling the mod, delete `DLC\Loader` and restart the game.
 
