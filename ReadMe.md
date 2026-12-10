@@ -1,4 +1,4 @@
-# LoaderVH
+9th# LoaderVH
 
 Thanks to FrodoTheChef for Testing and Insperation
 
@@ -151,3 +151,6 @@ The mod does not distribute Gearbox game assets. Required model, animation, voic
 - **Python SDK / mod framework:** bl-sdk contributors
 - **Command Extensions:** apple1417
 - **Original game content:** Gearbox Software and 2K
+
+
+For issues or support join my discord [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/N3t8QEs7Zq)
