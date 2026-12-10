@@ -1,0 +1,16 @@
+[project]
+name = "LoaderVH"
+version = "1.1.0"
+authors = [{ name = "Ty-Gone" }]
+description = """\
+A fully playable Hyperion Loader mod for Borderlands: The Pre-Sequel, with custom movement, n\
+story voice, subtitles, action skills, skill trees, augments and class mods. n\
+Install LoaderVH.sdkmod in sdk_mods, launch the game, let the files build, then restart to play.
+"""
+dependencies = ["command_extensions"]
+
+[tool.sdkmod]
+name = "LoaderVH"
+version = "1.0.0"
+supported_games = ["TPS"]
+coop_support = "Incompatible"
