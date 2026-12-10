@@ -26,7 +26,7 @@ LoaderVH adds a fully playable Loader character with a Loader body, custom movem
 
 - *Borderlands: The Pre-Sequel* on PC
 - The [willow2-mod-manager Python SDK](https://github.com/bl-sdk/willow2-mod-manager)
-- **Command Extensions** by apple1417
+- The [Command Extensions](https://bl-sdk.github.io/willow2-mod-db/mods/command-extensions) by apple1417
 - The **Jack's Doppelganger** pack
 - The **Claptastic Voyage** DLC
 - A PC installation of *Borderlands 3* on Steam or Epic
