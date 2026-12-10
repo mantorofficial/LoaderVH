@@ -10,7 +10,7 @@ Install LoaderVH.sdkmod in sdk_mods, launch the game, let the files build, then 
 dependencies = ["command_extensions"]
 
 [tool.sdkmod]
-name = "LoaderVH"
-version = "1.0.0"
+license = { name = "GNU GPL-3.0", url = "https://choosealicense.com/licenses/gpl-3.0/" }
 supported_games = ["TPS"]
 coop_support = "Incompatible"
+download = "https://raw.githubusercontent.com/mantorofficial/LoaderVH/main/LoaderVH.sdkmod"
