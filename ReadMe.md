@@ -1,6 +1,8 @@
-9th# LoaderVH
+# LoaderVH
 
 Thanks to FrodoTheChef for Testing and Insperation
+
+For issues or support join my discord [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/N3t8QEs7Zq)
 
 **A playable Hyperion Loader for Borderlands: The Pre-Sequel.**
 
@@ -152,5 +154,3 @@ The mod does not distribute Gearbox game assets. Required model, animation, voic
 - **Command Extensions:** apple1417
 - **Original game content:** Gearbox Software and 2K
 
-
-For issues or support join my discord [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/N3t8QEs7Zq)
