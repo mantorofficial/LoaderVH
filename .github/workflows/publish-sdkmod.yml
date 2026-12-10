@@ -1,0 +1,111 @@
+
+name: Publish LoaderVH SDKMOD
+
+on:
+  schedule:
+    - cron: '0 17 10 12 *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: loadervh-v1.0.0-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish LoaderVH v1.0.0
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Check release date and time
+        id: release-check
+        shell: bash
+        run: |
+          RELEASE_AT="2026-12-10T12:00"
+          NOW="$(TZ=America/New_York date '+%Y-%m-%dT%H:%M')"
+
+          if [[ "$NOW" < "$RELEASE_AT" || "${NOW:0:10}" != "2026-12-10" ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Not release time yet. Skipping."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "Release window reached."
+          fi
+
+      - name: Checkout public LoaderVH repository
+        if: steps.release-check.outputs.publish == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout private staging repository
+        if: steps.release-check.outputs.publish == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: mantorofficial/LoaderVH-Staging
+          ref: main
+          token: ${{ secrets.STAGING_READ_TOKEN }}
+          path: staging
+          persist-credentials: false
+
+      - name: Verify SDKMOD exists
+        if: steps.release-check.outputs.publish == 'true'
+        shell: bash
+        run: |
+          if [[ ! -s "staging/LoaderVH.sdkmod" ]]; then
+            echo "::error::LoaderVH.sdkmod is missing or empty in the private staging repository."
+            exit 1
+          fi
+
+      - name: Check whether release already exists
+        if: steps.release-check.outputs.publish == 'true'
+        id: existing-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release v1.0.0 already exists. Skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Copy SDKMOD into public repository
+        if: steps.release-check.outputs.publish == 'true' && steps.existing-release.outputs.exists == 'false'
+        run: |
+          cp staging/LoaderVH.sdkmod ./LoaderVH.sdkmod
+
+      - name: Commit SDKMOD to public repository
+        if: steps.release-check.outputs.publish == 'true' && steps.existing-release.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add LoaderVH.sdkmod
+
+          if git diff --cached --quiet; then
+            echo "SDKMOD is already committed."
+          else
+            git commit -m "Release LoaderVH v1.0.0"
+            git push origin HEAD:main
+          fi
+
+      - name: Create GitHub Release and upload SDKMOD
+        if: steps.release-check.outputs.publish == 'true' && steps.existing-release.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.0 \
+            LoaderVH.sdkmod \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "LoaderVH v1.0.0" \
+            --notes "Initial public release of LoaderVH.
+
+          Download LoaderVH.sdkmod from the release assets."
